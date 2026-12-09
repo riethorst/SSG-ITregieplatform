@@ -1,0 +1,258 @@
+{
+  "min": 10,
+  "mean": 10,
+  "items": [
+    {
+      "kind": "task",
+      "key": "signup",
+      "est": 10,
+      "detail": "6 interacties (ideaal 6), 1187 ms"
+    },
+    {
+      "kind": "task",
+      "key": "create_application",
+      "est": 10,
+      "detail": "3 interacties (ideaal 3), 1091 ms"
+    },
+    {
+      "kind": "task",
+      "key": "edit_application",
+      "est": 10,
+      "detail": "3 interacties (ideaal 3), 197 ms"
+    },
+    {
+      "kind": "task",
+      "key": "import",
+      "est": 10,
+      "detail": "5 interacties (ideaal 5), 1218 ms"
+    },
+    {
+      "kind": "task",
+      "key": "start_campaign",
+      "est": 10,
+      "detail": "3 interacties (ideaal 3), 1057 ms"
+    },
+    {
+      "kind": "task",
+      "key": "claim_owner",
+      "est": 10,
+      "detail": "1 interacties (ideaal 1), 1135 ms"
+    },
+    {
+      "kind": "task",
+      "key": "complete_task",
+      "est": 10,
+      "detail": "1 interacties (ideaal 1), 926 ms"
+    },
+    {
+      "kind": "task",
+      "key": "search_palette",
+      "est": 10,
+      "detail": "3 interacties (ideaal 3), 1080 ms"
+    },
+    {
+      "kind": "task",
+      "key": "mfa_enrol",
+      "est": 10,
+      "detail": "4 interacties (ideaal 4), 697 ms"
+    },
+    {
+      "kind": "task",
+      "key": "login_mfa",
+      "est": 10,
+      "detail": "7 interacties (ideaal 7), 1148 ms"
+    },
+    {
+      "kind": "task",
+      "key": "connect_ai",
+      "est": 10,
+      "detail": "3 interacties (ideaal 3), 1097 ms"
+    },
+    {
+      "kind": "screen",
+      "key": "/",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/tasks",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/applications",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/applications/new",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/import",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/vendors",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/contracts",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/components",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/relations",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/org-units",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/capabilities",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/harmonisation",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/tech-radar",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/time",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/initiatives",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/costs",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/compliance",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/campaigns",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/changes",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/assistant",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/audit",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings?tab=members",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings?tab=security",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings?tab=sso",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings?tab=integrations",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings?tab=ai",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings?tab=fields",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/settings?tab=ces",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/account",
+      "est": 10,
+      "detail": ""
+    },
+    {
+      "kind": "screen",
+      "key": "/platform",
+      "est": 10,
+      "detail": ""
+    }
+  ]
+}

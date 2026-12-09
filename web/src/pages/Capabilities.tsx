@@ -77,8 +77,8 @@ export default function Capabilities() {
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {roots.filter(matches).map((r) => (
               <Card key={r.id} title={<span className="flex items-center gap-2">{r.code && <span className="font-mono text-xs text-slate-500">{r.code}</span>}{r.name}</span>}
-                action={ctx.canEdit && <span className="flex gap-1"><button className="rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label={t('Bewerken')} onClick={() => setEdit(r)}><Pencil className="h-3.5 w-3.5" /></button>
-                  <button className="rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label={t('Onderliggende capability toevoegen')} onClick={() => setEdit({ parent_id: r.id })}><Plus className="h-3.5 w-3.5" /></button></span>}>
+                action={ctx.canEdit && <span className="flex gap-1"><button className="rounded-md p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label={`${t('Bewerken')}: ${r.name}`} onClick={() => setEdit(r)}><Pencil className="h-4 w-4" /></button>
+                  <button className="rounded-md p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label={`${t('Onderliggende capability toevoegen')}: ${r.name}`} onClick={() => setEdit({ parent_id: r.id })}><Plus className="h-4 w-4" /></button></span>}>
                 <div className="space-y-2">
                   {[...(children.get(r.id) ?? []), ...(children.has(r.id) ? [] : [r])].filter((c) => matches(c)).map((c) => {
                     const cv = coverage(c.applications.length);
@@ -88,12 +88,12 @@ export default function Capabilities() {
                           <Link to={ctx.path(`/applications?capability_id=${c.id}`)} className="flex-1 text-sm font-medium hover:underline">{c.id === r.id ? t('Applicaties') : c.name}</Link>
                           <span className="text-xs tabular-nums text-slate-500" title={t(cv.label)}>{c.applications.length}</span>
                           {ctx.canEdit && c.id !== r.id && <>
-                            <button className="opacity-0 transition group-hover:opacity-100 focus:opacity-100" aria-label={t('Bewerken')} onClick={() => setEdit(c)}><Pencil className="h-3.5 w-3.5" /></button>
-                            <button className="opacity-0 transition hover:text-red-600 group-hover:opacity-100 focus:opacity-100" aria-label={t('Verwijderen')} onClick={() => del(c)}><Trash2 className="h-3.5 w-3.5" /></button></>}
+                            <button className="rounded-md p-1.5 text-slate-500 transition hover:bg-white/70 focus:opacity-100 group-hover:opacity-100 sm:opacity-0 dark:hover:bg-slate-800" aria-label={`${t('Bewerken')}: ${c.name}`} onClick={() => setEdit(c)}><Pencil className="h-4 w-4" /></button>
+                            <button className="rounded-md p-1.5 text-slate-500 transition hover:bg-white/70 hover:text-red-600 focus:opacity-100 group-hover:opacity-100 sm:opacity-0 dark:hover:bg-slate-800" aria-label={`${t('Verwijderen')}: ${c.name}`} onClick={() => del(c)}><Trash2 className="h-4 w-4" /></button></>}
                         </div>
                         {c.applications.length > 0 && (
-                          <div className="mt-1.5 flex flex-wrap gap-1">
-                            {c.applications.map((a) => <Link key={a.id} to={ctx.path(`/applications/${a.id}`)}><Badge tone={a.time_class ? toneFor.time(a.time_class) : 'slate'} title={a.time_class ? `TIME: ${lbl(TIME, a.time_class)}` : undefined}>{a.name}</Badge></Link>)}
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {c.applications.map((a) => <Link key={a.id} to={ctx.path(`/applications/${a.id}`)} className="inline-flex min-h-6 items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500"><Badge tone={a.time_class ? toneFor.time(a.time_class) : 'slate'} title={a.time_class ? `TIME: ${lbl(TIME, a.time_class)}` : undefined}>{a.name}</Badge></Link>)}
                           </div>
                         )}
                       </div>

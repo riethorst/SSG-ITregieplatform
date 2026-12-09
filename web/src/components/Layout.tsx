@@ -205,10 +205,10 @@ export function TenantLayout() {
             </button>
             <div className="ml-auto flex items-center gap-1">
               <div className="relative">
-                <button type="button" onClick={() => setMenu(menu === 'user' ? null : 'user')} aria-expanded={menu === 'user'} aria-label={t('Gebruikersmenu')}
+                <button type="button" onClick={() => setMenu(menu === 'user' ? null : 'user')} aria-expanded={menu === 'user'}
                   className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white">{me?.user.name?.slice(0, 1).toUpperCase()}</span>
-                  <span className="hidden text-sm font-medium md:block">{me?.user.name}</span>
+                  <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-xs font-semibold text-white">{me?.user.name?.slice(0, 1).toUpperCase()}</span>
+                  <span className="sr-only text-sm font-medium md:not-sr-only">{me?.user.name}</span><span className="sr-only">{t('gebruikersmenu')}</span>
                   <ChevronDown className="hidden h-4 w-4 text-slate-400 md:block" />
                 </button>
                 {menu === 'user' && (

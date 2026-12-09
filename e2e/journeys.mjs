@@ -158,7 +158,7 @@ await journey('mfa_enrol', 'Tweestapsverificatie instellen', async () => {
 
 await journey('login_mfa', 'Uitloggen en inloggen met MFA', async () => {
   await page.goto(`${BASE}/t/${slug}`);
-  await ui.click(page.getByRole('button', { name: 'Gebruikersmenu' }));
+  await ui.click(page.getByRole('button', { name: /gebruikersmenu/i }));
   await ui.click(page.getByRole('button', { name: 'Uitloggen' }));
   await page.waitForURL(/\/login/);
   await ui.fill(page.getByLabel(/e-mail/i), email);

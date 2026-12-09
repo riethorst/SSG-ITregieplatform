@@ -1,0 +1,14 @@
+{
+  "_comment": "Frozen: ideal interaction counts per core task (minimum a skilled user needs). Source: KLM analysis in docs/qa/ces-audit.md.",
+  "signup": 6,
+  "create_application": 3,
+  "edit_application": 3,
+  "import": 5,
+  "start_campaign": 3,
+  "claim_owner": 1,
+  "complete_task": 1,
+  "search_palette": 3,
+  "mfa_enrol": 4,
+  "login_mfa": 7,
+  "connect_ai": 3
+}
