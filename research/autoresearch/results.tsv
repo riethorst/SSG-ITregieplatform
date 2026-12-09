@@ -1,0 +1,27 @@
+commit	pmf_score	effort	status	description
+60b0d67	0.104207	30	keep	baseline (excel-killer minimum)
+e7a51dc	0.130722	40	keep	multitenancy
+ce8497f	0.213449	48	keep	tenant SSO
+d6c0382	0.432566	55	keep	verification campaigns
+acbe849	0.447188	59	keep	quality score
+1a53b1f	0.468042	65	keep	capabilities
+3b59c1a	0.490805	70	keep	duplicate detection
+61d4a0b	0.514138	74	keep	compliance fields
+3af2863	0.529694	78	keep	compliance view
+d2af0fc	0.616978	82	keep	AI register
+d30dcc9	0.630805	86	keep	audit log
+9f051ba	0.651694	92	keep	vendors & contracts
+218254d	0.665542	98	keep	MCP read
+aba5651	0.766079	104	keep	relations
+f03dfd7	0.853941	108	keep	tasks inbox for app owners
+dd9d91d	0.864892	114	keep	initiatives
+f8e4448	0.871916	118	keep	impact analysis
+1831bdf	0.000000	0	crash	contract alerts
+430f538	0.000000	0	crash	gemma template
+44a04c9	0.000000	0	crash	cost analytics
+9650660	0.000000	0	crash	TIME assessment
+cda932e	0.863923	118	discard	swap dashboard for time_assessment
+4528193	0.916041	119	keep	swap compliance_view for time_assessment
+c6cc3ec	0.000000	0	crash	swap gemma_template for mcp_write_governed
+6bd3c2b	0.911988	117	discard	swap impact_analysis for export+rest_api
+a3f28ee	0.901419	115	discard	drop quality_score (simplicity)

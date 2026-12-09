@@ -1,0 +1,32 @@
+workflow: it-regieplatform-delivery
+orchestrator:
+  human_checkpoints: [after:discover, after:specify, before:ship]   # gedelegeerd door opdrachtgever; vastgelegd als [BESLUIT, te bevestigen]
+model_gateway:
+  policy: smallest-adequate-model
+  sovereignty: configurable   # anthropic | openai-compatible (Azure OpenAI, Mistral, Ollama on-prem)
+guardrails: [no-secrets-in-repo, pii-redaction-before-llm, audit-every-mutation, tenant-isolation-rls, human-approval-for-ai-writes]
+stations:
+  - id: discover
+    skills: [gstack-office-hours, market-landscape]
+    gate: "Design doc met forcing questions, premissen, 3 alternatieven en KILL/CONTINUE-lijn (docs/research/01-02)"
+  - id: validate
+    skills: [autoresearch-scope-loop]
+    gate: "results.tsv toont convergentie; alle persona's ≥ Ellis-proxy binnen budget (docs/research/07)"
+  - id: review-plan
+    skills: [gstack-ceo-review, gstack-design-review, gstack-eng-review]
+    gate: "Elke designdimensie ≥ 9; faalscenario's met test; NOT-in-scope expliciet (docs/research/04-06)"
+  - id: specify
+    skills: [speckit-constitution, speckit-specify, speckit-plan, speckit-tasks]
+    gate: "Geen [NEEDS CLARIFICATION] open; constitution check PASS (specs/001-it-regieplatform)"
+  - id: build
+    skills: [speckit-implement, secure-multitenant-coding]
+    gate: "Typecheck + build groen; alle tasks.md-items [X]"
+  - id: test
+    skills: [gstack-qa, gstack-review]
+    gate: "Unit/integratie/e2e groen; 0 serious/critical axe-violations; RLS-isolatietest groen"
+  - id: ux-loop
+    skills: [autoresearch-ux-effort-loop]
+    gate: "Geschatte CES ≥ 9 voor elke kerntaak (research/autoresearch/ux/results.tsv)"
+  - id: ship
+    skills: [gstack-ship]
+    gate: "Docs actueel, Docker-image bouwt, branch gepusht"

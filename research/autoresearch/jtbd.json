@@ -1,0 +1,37 @@
+{
+  "_comment": "FROZEN evaluation data. Derived from docs/research/02 + 03. Persona weight = share of buying/usage influence. Job importance 1-5, pain 1-5 (from review-complaint frequency).",
+  "personas": {
+    "im":   {"name": "Informatiemanager / regie-lead (buyer, primary user)", "weight": 0.30},
+    "ea":   {"name": "Enterprise-architect", "weight": 0.18},
+    "ao":   {"name": "Applicatie-eigenaar (occasional user)", "weight": 0.14},
+    "ciso": {"name": "CISO / privacy officer", "weight": 0.14},
+    "fin":  {"name": "Controller / inkoop", "weight": 0.10},
+    "msp":  {"name": "MSP / regiepartner (multi-client)", "weight": 0.14}
+  },
+  "jobs": [
+    {"id": "J01", "persona": "im",   "imp": 5, "pain": 5, "text": "Weten welke applicaties we hebben (compleet register)"},
+    {"id": "J02", "persona": "im",   "imp": 5, "pain": 5, "text": "Bestaande Excel-lijst snel overzetten"},
+    {"id": "J03", "persona": "im",   "imp": 5, "pain": 5, "text": "Data actueel houden zonder zelf alles na te lopen"},
+    {"id": "J04", "persona": "im",   "imp": 4, "pain": 4, "text": "Eigenaren per applicatie vastleggen en laten bevestigen"},
+    {"id": "J05", "persona": "im",   "imp": 4, "pain": 4, "text": "Management-overzicht (dashboard) zonder handwerk"},
+    {"id": "J06", "persona": "im",   "imp": 4, "pain": 3, "text": "Vragen beantwoorden via AI-assistent (Copilot/Claude/ChatGPT)"},
+    {"id": "J07", "persona": "ea",   "imp": 5, "pain": 4, "text": "Applicaties ordenen naar capabilities/domeinen (GEMMA)"},
+    {"id": "J08", "persona": "ea",   "imp": 5, "pain": 5, "text": "Overlap/duplicaten vinden en harmoniseren"},
+    {"id": "J09", "persona": "ea",   "imp": 4, "pain": 4, "text": "Afhankelijkheden/koppelingen en impactanalyse"},
+    {"id": "J10", "persona": "ea",   "imp": 4, "pain": 3, "text": "TIME-rationalisatie met vervolgacties"},
+    {"id": "J11", "persona": "ea",   "imp": 3, "pain": 3, "text": "Technologiestandaarden (adopt/hold/retire) bewaken"},
+    {"id": "J12", "persona": "ao",   "imp": 5, "pain": 4, "text": "In 1 minuut mijn applicaties verifiëren"},
+    {"id": "J13", "persona": "ao",   "imp": 3, "pain": 3, "text": "Zien wat er van mij verwacht wordt (taken)"},
+    {"id": "J14", "persona": "ciso", "imp": 5, "pain": 5, "text": "BIO/NIS2-classificatie en kritieke applicaties"},
+    {"id": "J15", "persona": "ciso", "imp": 5, "pain": 4, "text": "Welke applicaties verwerken persoonsgegevens (AVG)"},
+    {"id": "J16", "persona": "ciso", "imp": 4, "pain": 5, "text": "AI-systemen/algoritmes registreren (AI Act)"},
+    {"id": "J17", "persona": "ciso", "imp": 4, "pain": 4, "text": "Audit-trail van wijzigingen"},
+    {"id": "J18", "persona": "fin",  "imp": 5, "pain": 4, "text": "Contracten, opzegtermijnen en einddata bewaken"},
+    {"id": "J19", "persona": "fin",  "imp": 4, "pain": 4, "text": "Totale applicatiekosten en besparingspotentieel"},
+    {"id": "J20", "persona": "fin",  "imp": 3, "pain": 3, "text": "Portfolio-initiatieven en budget/roadmap"},
+    {"id": "J21", "persona": "msp",  "imp": 5, "pain": 5, "text": "Veel klanten strikt gescheiden beheren (multitenant)"},
+    {"id": "J22", "persona": "msp",  "imp": 5, "pain": 4, "text": "Klant-eigen SSO en MFA afdwingen"},
+    {"id": "J23", "persona": "msp",  "imp": 4, "pain": 3, "text": "Klant snel onboarden (template/import)"},
+    {"id": "J24", "persona": "msp",  "imp": 3, "pain": 3, "text": "API/MCP-integratie met eigen tooling"}
+  ]
+}

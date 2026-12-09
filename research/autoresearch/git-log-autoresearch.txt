@@ -1,0 +1,19 @@
+4528193 swap compliance_view for time_assessment
+f8e4448 impact analysis
+dd9d91d initiatives
+f03dfd7 tasks inbox for app owners
+aba5651 relations
+218254d MCP read
+9f051ba vendors & contracts
+d30dcc9 audit log
+d2af0fc AI register
+3af2863 compliance view
+61d4a0b compliance fields
+3b59c1a duplicate detection
+1a53b1f capabilities
+acbe849 quality score
+d6c0382 verification campaigns
+ce8497f tenant SSO
+e7a51dc multitenancy
+60b0d67 baseline (excel-killer minimum)
+8ba2b10 setup

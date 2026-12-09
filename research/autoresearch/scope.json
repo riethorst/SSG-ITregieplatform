@@ -1,0 +1,1 @@
+{"features": ["register", "csv_import", "owners", "dashboard", "auth_mfa", "multitenant_rls", "sso_oidc_saml", "verification", "quality_score", "capabilities", "duplicate_detect", "compliance_fields", "ai_register", "audit_log", "vendors_contracts", "mcp_read", "relations", "tasks_inbox", "initiatives", "impact_analysis", "time_assessment"]}
