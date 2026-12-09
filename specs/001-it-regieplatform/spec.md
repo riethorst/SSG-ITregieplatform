@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-09
 
-**Status**: Approved (gedelegeerd; zie docs/research/01 [BESLUIT, te bevestigen])
+**Status**: Implemented (v1). Goedkeuring gedelegeerd; zie docs/research/01 [BESLUIT, te bevestigen]
 
 **Input**: "Een moderne CMDB voor de AI era: alle applicaties bij elkaar, structureren, organiseren, harmoniseren;
 portfoliomanagement; eigen MCP voor Copilot/Claude/ChatGPT; multitenant SaaS; inloggen met MFA en SSO per tenant;
@@ -26,7 +26,7 @@ maakt via JIT een gebruiker aan.
    verplicht MFA in te stellen vóór toegang.
 2. **Given** een tenant met afgedwongen SSO voor domein `gemeente.nl`, **When** `jan@gemeente.nl` een e-mail invoert,
    **Then** volgt een redirect naar de IdP en is er geen wachtwoordveld.
-3. **Given** 5 foute wachtwoorden binnen een minuut, **Then** volgt een 429 met een begrijpelijke melding.
+3. **Given** 5 foute wachtwoorden binnen een minuut (zelfde account + IP), **Then** volgt een 429 met een begrijpelijke melding.
 
 ### User Story 2 - Van Excel naar levend register (Priority: P1)
 De informatiemanager importeert een CSV/Excel-export. Kolommen worden automatisch herkend, er is een preview met

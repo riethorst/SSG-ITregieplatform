@@ -6,79 +6,79 @@
       "kind": "task",
       "key": "signup",
       "est": 10,
-      "detail": "6 interacties (ideaal 6), 1238 ms"
+      "detail": "6 interacties (ideaal 6), 1265 ms"
     },
     {
       "kind": "task",
       "key": "create_application",
       "est": 10,
-      "detail": "3 interacties (ideaal 3), 1255 ms"
+      "detail": "3 interacties (ideaal 3), 1052 ms"
     },
     {
       "kind": "task",
       "key": "edit_application",
       "est": 10,
-      "detail": "3 interacties (ideaal 3), 187 ms"
+      "detail": "3 interacties (ideaal 3), 214 ms"
     },
     {
       "kind": "task",
       "key": "import",
       "est": 10,
-      "detail": "5 interacties (ideaal 5), 1249 ms"
+      "detail": "5 interacties (ideaal 5), 1117 ms"
     },
     {
       "kind": "task",
       "key": "start_campaign",
       "est": 10,
-      "detail": "3 interacties (ideaal 3), 1089 ms"
+      "detail": "3 interacties (ideaal 3), 1056 ms"
     },
     {
       "kind": "task",
       "key": "claim_owner",
       "est": 10,
-      "detail": "1 interacties (ideaal 1), 1233 ms"
+      "detail": "1 interacties (ideaal 1), 1132 ms"
     },
     {
       "kind": "task",
       "key": "complete_task",
       "est": 10,
-      "detail": "1 interacties (ideaal 1), 957 ms"
+      "detail": "1 interacties (ideaal 1), 928 ms"
     },
     {
       "kind": "task",
       "key": "search_palette",
       "est": 10,
-      "detail": "3 interacties (ideaal 3), 1106 ms"
+      "detail": "3 interacties (ideaal 3), 1076 ms"
     },
     {
       "kind": "task",
       "key": "mfa_enrol",
       "est": 10,
-      "detail": "4 interacties (ideaal 4), 1240 ms"
+      "detail": "4 interacties (ideaal 4), 686 ms"
     },
     {
       "kind": "task",
       "key": "login_mfa",
       "est": 10,
-      "detail": "7 interacties (ideaal 7), 1180 ms"
+      "detail": "7 interacties (ideaal 7), 1119 ms"
     },
     {
       "kind": "task",
       "key": "connect_ai",
       "est": 10,
-      "detail": "3 interacties (ideaal 3), 1095 ms"
+      "detail": "3 interacties (ideaal 3), 1062 ms"
     },
     {
       "kind": "task",
       "key": "validation_recovery",
       "est": 10,
-      "detail": "3 interacties (ideaal 3), 1050 ms"
+      "detail": "3 interacties (ideaal 3), 1025 ms"
     },
     {
       "kind": "task",
       "key": "mobile_nav",
       "est": 10,
-      "detail": "2 interacties (ideaal 2), 995 ms"
+      "detail": "2 interacties (ideaal 2), 938 ms"
     },
     {
       "kind": "screen",

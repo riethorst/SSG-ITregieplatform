@@ -129,11 +129,11 @@ export function PageHeader({ title, description, actions, breadcrumb }: { title:
   );
 }
 
-export function EmptyState({ icon, title, children, action }: { icon?: ReactNode; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ icon, title, children, action, as: H = 'h3' }: { icon?: ReactNode; title: ReactNode; children?: ReactNode; action?: ReactNode; as?: 'h1' | 'h2' | 'h3' }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
       {icon && <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">{icon}</div>}
-      <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+      <H className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</H>
       {children && <div className="mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">{children}</div>}
       {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
     </div>
