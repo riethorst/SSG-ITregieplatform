@@ -1,0 +1,8 @@
+node_modules
+**/node_modules
+server/dist
+web/dist
+.env
+.env.*
+!.env.example
+research/autoresearch/ux/*.json

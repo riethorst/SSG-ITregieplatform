@@ -29,6 +29,18 @@ docker compose exec app node server/dist/db/seed.js   # optioneel: demo-organisa
 Open http://localhost:3000. Lokaal ontwikkelen zonder Docker, de tests en het koppelen van MCP-clients staan in
 [specs/001-it-regieplatform/quickstart.md](specs/001-it-regieplatform/quickstart.md).
 
+## Deploy op Vercel (+ Neon)
+
+Live: **https://it-regieplatform.vercel.app** (regio fra1).
+
+- De SPA (`web/dist`) wordt via de CDN geserveerd. De Fastify-app (API, `/mcp`, OAuth, health) draait als één
+  function (`api/index.mjs`). De routing staat in `vercel.json`.
+- De build (`server/dist/db/setup.js`) maakt de RLS-rol `regie_app` aan, migreert via de unpooled Neon-URL en seedt
+  de demo-organisatie als `SEED_PASSWORD` gezet is.
+- Env: `DATABASE_URL`/`DATABASE_URL_UNPOOLED` (komen van de Neon-integratie), `APP_SECRET`, `APP_DB_PASSWORD`,
+  `SEED_PASSWORD` (alle drie sensitive), `NODE_ENV=production`, `MIGRATE_ON_START=false`. `PUBLIC_URL` volgt
+  automatisch uit `VERCEL_PROJECT_PRODUCTION_URL`. Zet `PUBLIC_URL` expliciet zodra er een eigen domein is.
+
 ## Scripts
 
 | | |

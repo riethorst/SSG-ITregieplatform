@@ -9,3 +9,4 @@ e2e/playwright-report/
 research/autoresearch/run.log
 research/autoresearch/ux/run.log
 coverage/
+.vercel

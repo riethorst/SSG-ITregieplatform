@@ -18,6 +18,17 @@ function required(name: string, fallback?: string): string {
   return v;
 }
 
+/** Serverless (Vercel + Neon): derive the RLS runtime connection from the owner URL when only APP_DB_PASSWORD is given. */
+function deriveAppUrl(): string | undefined {
+  if (env.APP_DATABASE_URL) return env.APP_DATABASE_URL;
+  if (!env.APP_DB_PASSWORD || !env.DATABASE_URL) return undefined;
+  const u = new URL(env.DATABASE_URL);
+  u.username = 'regie_app';
+  u.password = env.APP_DB_PASSWORD;
+  return u.toString();
+}
+const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined;
+
 const appSecret = env.APP_SECRET ?? (isProd ? '' : 'dev-insecure-secret-change-me-0123456789');
 if (isProd && appSecret.length < 32) throw new Error('APP_SECRET must be set (>= 32 chars) in production');
 
@@ -25,11 +36,13 @@ export const config = {
   isProd,
   port: Number(env.PORT ?? 3000),
   host: env.HOST ?? '0.0.0.0',
-  publicUrl: (env.PUBLIC_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  publicUrl: (env.PUBLIC_URL ?? vercelUrl ?? 'http://localhost:3000').replace(/\/$/, ''),
   /** Owner connection: migrations + auth/platform system tables. */
   databaseUrl: required('DATABASE_URL', 'postgres://regie:regie@localhost:5432/regie'),
   /** Restricted connection (NOBYPASSRLS) for tenant data. */
-  appDatabaseUrl: required('APP_DATABASE_URL', 'postgres://regie_app:regie_app@localhost:5432/regie'),
+  appDatabaseUrl: deriveAppUrl() ?? required('APP_DATABASE_URL', 'postgres://regie_app:regie_app@localhost:5432/regie'),
+  /** Connections per pool; keep low on serverless (many instances). */
+  poolMax: Number(env.DB_POOL_MAX ?? (env.VERCEL ? 3 : 10)),
   appSecret,
   encKey: crypto.createHash('sha256').update('enc:' + appSecret).digest(),
   sessionIdleHours: 12,

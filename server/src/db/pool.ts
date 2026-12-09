@@ -5,8 +5,8 @@ pg.types.setTypeParser(1700, (v) => (v === null ? null : Number(v))); // numeric
 pg.types.setTypeParser(1082, (v) => v); // date stays 'YYYY-MM-DD'
 pg.types.setTypeParser(20, (v) => Number(v)); // bigint -> number (counts)
 
-export let sysPool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
-export let appPool = new pg.Pool({ connectionString: config.appDatabaseUrl, max: 20 });
+export let sysPool = new pg.Pool({ connectionString: config.databaseUrl, max: config.poolMax });
+export let appPool = new pg.Pool({ connectionString: config.appDatabaseUrl, max: config.poolMax * 2 });
 
 export function configurePools(sysUrl: string, appUrl: string) {
   sysPool = new pg.Pool({ connectionString: sysUrl, max: 10 });

@@ -15,5 +15,5 @@ if (!user) {
 if (!(await sys(`SELECT 1 FROM tenants WHERE slug = 'gemeente-demo'`)).rowCount) {
   await createTenant({ name: 'Gemeente Demo', slug: 'gemeente-demo', ownerId: user.id, template: 'demo' });
 }
-console.log(`Seed klaar. Inloggen: ${email} / ${password}  →  /t/gemeente-demo`);
+console.log(`Seed klaar. Inloggen: ${email} / ${process.env.SEED_PASSWORD ? '(SEED_PASSWORD)' : password}  →  /t/gemeente-demo`);
 await closePools();

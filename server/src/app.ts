@@ -2,7 +2,6 @@ import Fastify, { type FastifyError } from 'fastify';
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
 import formbody from '@fastify/formbody';
-import fastifyStatic from '@fastify/static';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,7 +67,9 @@ export async function buildApp(opts: { logger?: boolean; rateLimit?: boolean } =
 
   // SPA (production build)
   const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
-  if (fs.existsSync(webDist)) {
+  if (!process.env.VERCEL && fs.existsSync(webDist)) {
+    // Loaded lazily: on serverless (Vercel) the CDN serves the SPA and this module is never needed.
+    const { default: fastifyStatic } = await import('@fastify/static');
     await app.register(fastifyStatic, { root: webDist, prefix: '/', wildcard: false, index: false, cacheControl: false });
     app.addHook('onSend', async (req, reply) => {
       if (req.url.startsWith('/assets/') && reply.statusCode === 200) reply.header('cache-control', 'public, max-age=31536000, immutable');
