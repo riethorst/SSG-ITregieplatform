@@ -70,13 +70,13 @@ export function Distribution({ items, total, onSelect }: { items: { key: string;
       <div className="flex h-3 w-full gap-[2px] overflow-hidden rounded-full" role="img" aria-label={items.map((i) => `${i.label}: ${i.value}`).join(', ')}>
         {items.filter((i) => i.value > 0).map((i) => <div key={i.key} className={i.className} style={{ width: `${(i.value / total) * 100}%` }} title={`${i.label}: ${i.value}`} />)}
       </div>
-      <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+      <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-x-4 gap-y-1.5 text-sm">
         {items.map((i) => (
           <li key={i.key}>
             <button type="button" disabled={!onSelect || !i.value} onClick={() => onSelect?.(i.key)}
               className="flex w-full items-center gap-2 rounded px-1 text-left enabled:hover:bg-slate-50 disabled:cursor-default dark:enabled:hover:bg-slate-800">
               <span className={`h-2.5 w-2.5 shrink-0 rounded-sm ${i.className}`} aria-hidden />
-              <span className="flex-1 truncate text-slate-700 dark:text-slate-300">{i.label}</span>
+              <span className="flex-1 leading-snug text-slate-700 dark:text-slate-300">{i.label}</span>
               <span className="tabular-nums text-slate-500">{i.value}</span>
             </button>
           </li>

@@ -55,7 +55,7 @@ export default function TechRadar() {
                       </li>
                     );
                   })}
-                  {!items.length && <li className="py-4 text-center text-xs text-slate-400">{t('Leeg')}</li>}
+                  {!items.length && <li className="py-4 text-center text-xs text-slate-500">{t('Leeg')}</li>}
                 </ul>
               </section>
             );

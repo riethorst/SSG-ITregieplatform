@@ -64,7 +64,7 @@ export function CommandPalette({ open, onClose, groups }: { open: boolean; onClo
             const header = i.group !== lastGroup ? (lastGroup = i.group) : null;
             return (
               <li key={i.id + idx} role="presentation">
-                {header && <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{header}</div>}
+                {header && <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{header}</div>}
                 <div id={`cmd-${idx}`} role="option" aria-selected={idx === active} onMouseEnter={() => setActive(idx)} onClick={() => go(i)}
                   className={clsx('flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm [&>svg]:h-4 [&>svg]:w-4 [&>svg]:text-slate-400', idx === active && 'bg-brand-50 dark:bg-brand-950')}>
                   {i.icon}<span className="flex-1 truncate font-medium">{i.label}</span>

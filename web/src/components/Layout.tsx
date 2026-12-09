@@ -165,7 +165,7 @@ export function TenantLayout() {
           if (!items.length) return null;
           return (
             <div key={g.label} className="mt-3">
-              {g.label && <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{t(g.label)}</div>}
+              {g.label && <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{t(g.label)}</div>}
               <ul className="space-y-0.5">
                 {items.map((i) => (
                   <li key={i.to}>

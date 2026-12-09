@@ -6,6 +6,9 @@
   :root { color-scheme: light; }
   .dark { color-scheme: dark; }
   html { -webkit-text-size-adjust: 100%; }
+  /* Donkere modus: gedempte tekst moet AA-contrast halen op slate-900 */
+  .dark .text-slate-500, .dark .placeholder\:text-slate-500::placeholder { color: #94a3b8; }
+  .dark .text-slate-400 { color: #a3b1c4; }
   body { font-feature-settings: 'cv11', 'ss01'; }
   :focus-visible { outline: 2px solid theme('colors.brand.500'); outline-offset: 2px; border-radius: 4px; }
   ::selection { background: theme('colors.brand.200'); }

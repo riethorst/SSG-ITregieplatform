@@ -69,8 +69,10 @@ export async function buildApp(opts: { logger?: boolean; rateLimit?: boolean } =
   // SPA (production build)
   const webDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
   if (fs.existsSync(webDist)) {
-    await app.register(fastifyStatic, { root: webDist, prefix: '/', wildcard: false, index: false,
-      setHeaders: (res, p) => { if (p.includes('/assets/')) (res as any).setHeader('cache-control', 'public, max-age=31536000, immutable'); } });
+    await app.register(fastifyStatic, { root: webDist, prefix: '/', wildcard: false, index: false, cacheControl: false });
+    app.addHook('onSend', async (req, reply) => {
+      if (req.url.startsWith('/assets/') && reply.statusCode === 200) reply.header('cache-control', 'public, max-age=31536000, immutable');
+    });
     const indexHtml = fs.readFileSync(path.join(webDist, 'index.html'), 'utf8');
     app.setNotFoundHandler((req, reply) => {
       if (req.url.startsWith('/api/') || req.url.startsWith('/mcp') || req.url.startsWith('/oauth/')) return reply.code(404).send({ code: 'NOT_FOUND', message: 'Niet gevonden' });

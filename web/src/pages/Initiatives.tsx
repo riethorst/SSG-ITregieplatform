@@ -61,7 +61,7 @@ export default function Initiatives() {
                 </div>
                 <ul className="relative">
                   <div className="pointer-events-none absolute bottom-0 top-0 z-10 ml-48 w-[calc(100%-12rem)]" aria-hidden>
-                    <div className="absolute bottom-0 top-0 border-l-2 border-red-500/70" style={{ left: `${pct(Date.now())}%` }}><span className="absolute -top-0.5 left-1 text-[10px] font-semibold text-red-600">{t('vandaag')}</span></div>
+                    <div className="absolute bottom-0 top-0 border-l-2 border-red-500/70" style={{ left: `${pct(Date.now())}%` }}><span className="absolute -top-0.5 left-1 text-[10px] font-semibold text-red-600 dark:text-red-400">{t('vandaag')}</span></div>
                   </div>
                   {dated.map((i) => (
                     <li key={i.id} className="flex h-10 items-center border-b border-slate-100 dark:border-slate-800">

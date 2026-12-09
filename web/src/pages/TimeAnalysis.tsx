@@ -83,7 +83,7 @@ export default function TimeAnalysis() {
               </table>
             ) : (
               <div className="relative">
-                <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('Spreidingsdiagram: technische staat (horizontaal) tegen bedrijfswaarde (verticaal)')}>
+                <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="group" aria-label={t('Spreidingsdiagram: technische staat (horizontaal) tegen bedrijfswaarde (verticaal)')}>
                   {QUADS.map((qd) => (
                     <g key={qd.key}>
                       <rect x={sx(qd.x0)} y={sy(qd.y1)} width={sx(qd.x1) - sx(qd.x0)} height={sy(qd.y0) - sy(qd.y1)} className={QFILL[qd.key]} />

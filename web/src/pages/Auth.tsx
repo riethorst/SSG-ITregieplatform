@@ -258,7 +258,7 @@ export function SelectTenantPage() {
               </Link>
             </li>
           ))}
-          <li><button onClick={() => setCreating(true)} className="flex w-full items-center gap-2 rounded-lg border border-dashed border-slate-300 px-4 py-3 text-sm text-slate-600 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700"><Plus className="h-4 w-4" />{t('Nieuwe organisatie')}</button></li>
+          <li><button onClick={() => setCreating(true)} className="flex w-full items-center gap-2 rounded-lg border border-dashed border-slate-300 px-4 py-3 text-sm text-slate-600 hover:border-brand-400 hover:text-brand-700 dark:border-slate-700 dark:text-slate-300"><Plus className="h-4 w-4" />{t('Nieuwe organisatie')}</button></li>
         </ul>
       )}
       {creating && (
