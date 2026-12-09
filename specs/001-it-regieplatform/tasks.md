@@ -73,7 +73,7 @@
 - [X] T043 13 UI-journeys met telling van interacties → `e2e/journeys.mjs`
 - [X] T044 EN-vertaling + `npm run i18n:check` → `web/src/lib/en.ts`, `web/scripts/extract-i18n.mjs`
 - [X] T045 Documentatie: plan, data-model, contracts, quickstart, README, CES-audit
-- [ ] T046 Docker-image bouwen en verifiëren in CI (lokaal geblokkeerd door de Docker Hub-rate-limit; zie TODOS.md)
+- [X] T046 Docker-image gebouwd en geverifieerd (migraties, `/readyz`, seed, smoke 55/55 tegen de container)
 - [ ] T047 Echte CES ≥ 9 meten in een pilot (de microsurvey staat klaar; zie TODOS.md)
 
 ## Dependencies

@@ -4,10 +4,9 @@ Open punten na v1. Ze zijn geordend op wat de pilot nodig heeft.
 
 ## Voor de pilot (blokkerend voor "klaar voor klanten")
 
-- [ ] **Docker-image verifiëren in CI.** De multi-stage `Dockerfile` en `docker-compose.yml` staan klaar. `npm run build`
-  + `node dist/index.js` zijn lokaal geverifieerd. De `docker build` zelf kon in de bouwomgeving niet afgerond worden:
-  Docker Hub gaf HTTP 429 (pull-rate-limit). Actie: een GitHub Actions-workflow die het image bouwt, start en
-  `/readyz` controleert.
+- [ ] **CI-pipeline.** Het Docker-image is gebouwd en geverifieerd: migraties, `/readyz`, seed en smoke 55/55 tegen
+  de container. Docker Hub gaf daarbij een 429, dus is de mirror `mirror.gcr.io` gebruikt. Actie: een GitHub
+  Actions-workflow die bij elke push typecheck, tests, de image-build en de smoke-test draait.
 - [ ] **Echte CES meten.** De microsurvey en rapportage zijn gebouwd. Doel: gemiddeld ≥ 9 bij n ≥ 20 per kerntaak in
   een pilot met 2–3 gemeenten (zie `docs/qa/ces-audit.md`). De huidige 10,00 is een proxy.
 - [ ] **Product-market fit valideren in de markt.** Het onderzoek en de autoresearch-scopelus bewijzen de beste scope

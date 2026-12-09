@@ -29,7 +29,7 @@ Open http://localhost:5173, log in met het seed-account en richt MFA in via **Ac
 ```bash
 cp .env.example .env    # APP_SECRET, PUBLIC_URL (https-adres achter je proxy)
 docker compose up -d --build
-docker compose exec app node dist/db/seed.js   # optioneel: platformbeheerder + demotenant (zet SEED_EMAIL/SEED_PASSWORD)
+docker compose exec app node server/dist/db/seed.js   # optioneel: platformbeheerder + demotenant (zet SEED_EMAIL/SEED_PASSWORD)
 ```
 
 Migraties draaien bij het starten (`MIGRATE_ON_START=true`). Zet in productie een TLS-terminerende proxy voor de app.

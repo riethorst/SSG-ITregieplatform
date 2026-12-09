@@ -23,7 +23,7 @@ mid-market.
 ```bash
 cp .env.example .env          # vul APP_SECRET in (openssl rand -hex 32)
 docker compose up -d --build
-docker compose exec app node dist/db/seed.js   # optioneel: demo-organisatie
+docker compose exec app node server/dist/db/seed.js   # optioneel: demo-organisatie
 ```
 
 Open http://localhost:3000. Lokaal ontwikkelen zonder Docker, de tests en het koppelen van MCP-clients staan in
