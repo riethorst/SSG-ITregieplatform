@@ -1,0 +1,12 @@
+journey	interactions	ms	ok	title
+signup	6	1161	true	Nieuwe organisatie aanmelden (leeg begin)
+create_application	3	1186	true	Applicatie toevoegen vanuit het overzicht
+edit_application	3	187	true	Eigenaar en kritikaliteit aanvullen
+import	5	1169	true	Excel-lijst plakken en importeren
+start_campaign	3	1087	true	Verificatieronde starten
+claim_owner	1	1186	true	Eigenaarloze applicatie claimen vanuit Mijn taken (1 klik)
+complete_task	1	928	true	Eigen applicatie verifiëren vanuit Mijn taken (SC-002: ≤ 3 interacties)
+search_palette	3	1063	true	Applicatie vinden via Ctrl+K
+mfa_enrol	4	1309	true	Tweestapsverificatie instellen
+login_mfa	7	1181	true	Uitloggen en inloggen met MFA
+connect_ai	3	1128	true	API-token voor Copilot/Claude maken

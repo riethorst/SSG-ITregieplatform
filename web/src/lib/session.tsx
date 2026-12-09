@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import { api, ApiError } from './api';
 
@@ -42,7 +42,8 @@ export function useTenant() {
   const { slug } = useParams();
   const s = slug ?? ctx.tenant.slug;
   const roleRank = { viewer: 1, editor: 2, admin: 3, owner: 4 }[ctx.role];
-  return {
+  // Stable identities: these are used in effect/memo dependency lists all over the app.
+  return useMemo(() => ({
     ...ctx,
     slug: s,
     path: (p = '') => `/t/${s}${p}`,
@@ -50,7 +51,7 @@ export function useTenant() {
     canEdit: roleRank >= 2,
     isAdmin: roleRank >= 3,
     isOwner: roleRank >= 4,
-  };
+  }), [ctx, s, roleRank]);
 }
 export function useTenantQuery<T = any>(path: string | null, opts: { enabled?: boolean } = {}) {
   const { apiPath } = useTenant();

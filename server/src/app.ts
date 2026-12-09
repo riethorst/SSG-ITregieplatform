@@ -75,7 +75,7 @@ export async function buildApp(opts: { logger?: boolean; rateLimit?: boolean } =
     });
     const indexHtml = fs.readFileSync(path.join(webDist, 'index.html'), 'utf8');
     app.setNotFoundHandler((req, reply) => {
-      if (req.url.startsWith('/api/') || req.url.startsWith('/mcp') || req.url.startsWith('/oauth/')) return reply.code(404).send({ code: 'NOT_FOUND', message: 'Niet gevonden' });
+      if (req.url.startsWith('/api/') || req.url.startsWith('/mcp') || req.url.startsWith('/oauth/') || req.url.startsWith('/assets/')) return reply.code(404).send({ code: 'NOT_FOUND', message: 'Niet gevonden' });
       return reply.type('text/html').header('cache-control', 'no-cache').send(indexHtml);
     });
   }

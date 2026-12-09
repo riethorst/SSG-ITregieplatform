@@ -56,6 +56,21 @@ for (const theme of THEMES) {
     for (const e of errors) console.log('     ' + e);
     for (const a of axe) console.log(`     axe ${a.impact} ${a.id} x${a.n} ${a.target} ${a.html}`);
   }
+  // Client-side navigation through the sidebar (catches render loops that block route transitions,
+  // which full page loads never exercise).
+  await page.goto(BASE + T); await page.waitForLoadState('networkidle');
+  const nav = page.getByRole('navigation', { name: /hoofdnavigatie|main navigation/i });
+  const links = await nav.getByRole('link').evaluateAll((els) => els.map((e) => ({ href: e.getAttribute('href'), text: e.textContent.trim() })).filter((l) => l.href?.startsWith('/t/')));
+  for (const l of links) {
+    errors = [];
+    await nav.locator(`a[href="${l.href}"]`).first().click();
+    const okNav = await page.waitForFunction((h) => location.pathname === h && document.querySelector(`nav a[href="${h}"][aria-current="page"]`), l.href, { timeout: 4000 }).then(() => true, () => false);
+    const h1 = await page.locator('h1').first().textContent({ timeout: 4000 }).catch(() => null);
+    const bad = !okNav || !h1;
+    results.push({ theme, route: 'nav→' + l.href, ms: 0, h1, errors: bad ? ['navigation did not render'] : [...errors], axe: [] });
+    if (bad || errors.length) console.log(`FAIL [${theme}] nav→${l.href} h1="${h1}" ${bad ? 'navigation did not render' : errors.join(' | ')}`);
+  }
+  console.log(`ok   [${theme}] sidebar navigation (${links.length} links)`);
   await ctx.close();
 }
 await browser.close();

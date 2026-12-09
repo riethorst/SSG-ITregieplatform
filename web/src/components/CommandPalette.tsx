@@ -16,13 +16,18 @@ export function CommandPalette({ open, onClose, groups }: { open: boolean; onClo
   const [q, setQ] = useState('');
   const [apps, setApps] = useState<any[]>([]);
   const [active, setActive] = useState(0);
+  const [searching, setSearching] = useState(false);
+  const [pendingEnter, setPendingEnter] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { if (open) { setQ(''); setActive(0); setTimeout(() => inputRef.current?.focus(), 10); } }, [open]);
   useEffect(() => {
-    if (!open || q.trim().length < 1) { setApps([]); return; }
-    const h = setTimeout(() => api.get(apiPath(`/applications?q=${encodeURIComponent(q)}&limit=8`)).then((r) => setApps(r.items)).catch(() => setApps([])), 120);
-    return () => clearTimeout(h);
+    if (!open || q.trim().length < 1) { setApps((a) => (a.length ? [] : a)); setSearching(false); return; }
+    setSearching(true);
+    let live = true;
+    const h = setTimeout(() => api.get(apiPath(`/applications?q=${encodeURIComponent(q)}&limit=8`))
+      .then((r) => { if (live) setApps(r.items); }).catch(() => { if (live) setApps([]); }).finally(() => { if (live) setSearching(false); }), 120);
+    return () => { live = false; clearTimeout(h); };
   }, [q, open, apiPath]);
 
   const items: Item[] = useMemo(() => {
@@ -39,15 +44,18 @@ export function CommandPalette({ open, onClose, groups }: { open: boolean; onClo
   }, [q, apps, groups, t, path, canEdit, isAdmin]);
 
   useEffect(() => setActive(0), [items.length]);
+  const go = (i?: Item) => { if (!i) return; setPendingEnter(false); onClose(); nav(i.to); };
+  // Enter pressed while the application search is still running: wait for the results (fast typists).
+  useEffect(() => { if (pendingEnter && !searching) go(items[0]); }, [pendingEnter, searching]); // eslint-disable-line
+  useEffect(() => { if (!open) setPendingEnter(false); }, [open]);
   if (!open) return null;
-  const go = (i?: Item) => { if (!i) return; onClose(); nav(i.to); };
   let lastGroup = '';
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[12vh]" onKeyDown={(e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, items.length - 1)); }
       if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
-      if (e.key === 'Enter') { e.preventDefault(); go(items[active]); }
+      if (e.key === 'Enter') { e.preventDefault(); if (searching && active === 0) setPendingEnter(true); else go(items[active]); }
     }}>
       <div className="absolute inset-0 bg-slate-900/50" onClick={onClose} aria-hidden />
       <div role="dialog" aria-modal="true" aria-label={t('Zoeken')} className="relative w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900">

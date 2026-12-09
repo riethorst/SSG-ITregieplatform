@@ -349,7 +349,7 @@ function Integrations() {
         )}
       </Card>
 
-      <Card padded={false} title={<span className="flex items-center gap-2"><KeyRound className="h-4 w-4" />{t('API-tokens')}</span>} action={<Button size="sm" icon={<Plus className="h-4 w-4" />} onClick={() => { setOpen(true); setCreated(null); setTok({ name: '', write: false, expires: '365' }); }}>{t('Token')}</Button>}>
+      <Card padded={false} title={<span className="flex items-center gap-2"><KeyRound className="h-4 w-4" />{t('API-tokens')}</span>} action={<Button size="sm" icon={<Plus className="h-4 w-4" />} onClick={() => { setOpen(true); setCreated(null); setTok({ name: '', write: false, expires: '365' }); }}>{t('Token aanmaken')}</Button>}>
         {q.isLoading ? <SkeletonRows rows={2} /> : !q.data?.tokens.length ? <p className="px-5 py-4 text-sm text-slate-500">{t('Voor scripts, integraties (bijv. TOPdesk, ServiceNow) en MCP-clients zonder OAuth.')}</p> : (
           <ul className="divide-y divide-slate-100 dark:divide-slate-800">
             {q.data.tokens.map((x: any) => (

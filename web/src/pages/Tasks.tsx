@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { BadgeCheck, CheckCircle2, ListChecks, Pencil, PartyPopper, UserPlus, X } from 'lucide-react';
+import { BadgeCheck, CheckCircle2, ListChecks, Pencil, PartyPopper, UserCheck, UserPlus, X } from 'lucide-react';
 import { useT } from '../lib/i18n';
 import { api } from '../lib/api';
-import { useTenant, useInvalidateTenant } from '../lib/session';
+import { useTenant, useInvalidateTenant, useMe } from '../lib/session';
 import { date, relative } from '../lib/format';
 import { LIFECYCLE, CRITICALITY, lbl } from '../lib/labels';
 import { useCes } from '../components/Layout';
@@ -14,6 +14,7 @@ import { SearchSelect } from '../components/pickers';
 export default function Tasks() {
   const t = useT();
   const ctx = useTenant();
+  const { data: me } = useMe();
   const toast = useToast();
   const ces = useCes();
   const invalidate = useInvalidateTenant();
@@ -25,12 +26,12 @@ export default function Tasks() {
   const tasks = q.data ?? [];
   const openCount = status === 'open' ? tasks.length : undefined;
 
-  const act = async (task: any, kind: 'verify' | 'dismiss' | 'assign') => {
+  const act = async (task: any, kind: 'verify' | 'dismiss' | 'assign' | 'claim') => {
     setBusy(task.id + kind);
     try {
       if (kind === 'verify') await api.post(ctx.apiPath(`/applications/${task.application_id}/verify`));
-      else if (kind === 'assign') {
-        await api.patch(ctx.apiPath(`/applications/${task.application_id}`), { business_owner_id: owner[task.id] });
+      else if (kind === 'assign' || kind === 'claim') {
+        await api.patch(ctx.apiPath(`/applications/${task.application_id}`), { business_owner_id: kind === 'claim' ? me?.user.id : owner[task.id] });
         await api.post(ctx.apiPath(`/tasks/${task.id}/status`), { status: 'done' });
       } else await api.post(ctx.apiPath(`/tasks/${task.id}/status`), { status: 'dismissed' });
       await invalidate();
@@ -78,8 +79,10 @@ export default function Tasks() {
                 </div>
                 {status === 'open' && (task.type === 'assign_owner' ? (
                   <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-                    <div className="w-60"><SearchSelect options={ctx.members.map((m) => ({ value: m.id, label: m.name, hint: m.email }))} value={owner[task.id] ?? null} onChange={(v) => setOwner({ ...owner, [task.id]: v })} placeholder={t('Kies eigenaar…')} /></div>
-                    <Button variant="primary" icon={<UserPlus className="h-4 w-4" />} disabled={!owner[task.id]} loading={busy === task.id + 'assign'} onClick={() => act(task, 'assign')}>{t('Toewijzen')}</Button>
+                    {me?.user && <Button variant="primary" icon={<UserCheck className="h-4 w-4" />} loading={busy === task.id + 'claim'} onClick={() => act(task, 'claim')}>{t('Ik ben eigenaar')}</Button>}
+                    <span className="text-xs text-slate-500">{t('of')}</span>
+                    <div className="w-56"><SearchSelect options={ctx.members.map((m) => ({ value: m.id, label: m.name, hint: m.email }))} value={owner[task.id] ?? null} onChange={(v) => setOwner({ ...owner, [task.id]: v })} placeholder={t('Kies eigenaar…')} /></div>
+                    <Button icon={<UserPlus className="h-4 w-4" />} disabled={!owner[task.id]} loading={busy === task.id + 'assign'} onClick={() => act(task, 'assign')}>{t('Toewijzen')}</Button>
                   </div>
                 ) : (
                   <div className="flex flex-wrap gap-2">
