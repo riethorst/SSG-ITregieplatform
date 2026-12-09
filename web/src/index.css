@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-feature-settings: 'cv11', 'ss01'; }
+  :focus-visible { outline: 2px solid theme('colors.brand.500'); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: theme('colors.brand.200'); }
+}
+@layer components {
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-card dark:border-slate-800 dark:bg-slate-900; }
+  .input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400
+    focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25 disabled:bg-slate-100 disabled:text-slate-500
+    dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:disabled:bg-slate-800; }
+  .input-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500/25; }
+  .label { @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+  .help { @apply mt-1 text-xs text-slate-500 dark:text-slate-400; }
+  .link { @apply font-medium text-brand-700 underline-offset-2 hover:underline dark:text-brand-300; }
+  .kbd { @apply rounded border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300; }
+}
+.skeleton { background: linear-gradient(90deg, rgba(148,163,184,.15) 25%, rgba(148,163,184,.3) 37%, rgba(148,163,184,.15) 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+@keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } * { transition: none !important; animation: none !important; } }
+
+/* Data-viz tokens (validated reference palette: categorical slots 1-3, light + dark steps) */
+:root { --viz-1: #257de0; --viz-2: #f47230; --viz-3: #00b894; --viz-grid: #e2e8f0; --viz-axis: #64748b; --viz-surface: #ffffff; --viz-text: #0f172a; }
+.dark { --viz-1: #338ced; --viz-2: #e76624; --viz-3: #00a888; --viz-grid: #1e293b; --viz-axis: #94a3b8; --viz-surface: #0f172a; --viz-text: #f1f5f9; }
