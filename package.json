@@ -11,6 +11,7 @@
     "seed": "npm run seed -w server",
     "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
     "test": "npm run test -w server",
-    "e2e": "cd e2e && npx playwright test --trace off"
+    "e2e": "E2E_THEMES=light,dark node e2e/smoke.mjs && node e2e/journeys.mjs",
+    "ux:measure": "node research/autoresearch/ux/measure.mjs"
   }
 }

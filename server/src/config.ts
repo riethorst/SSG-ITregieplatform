@@ -1,4 +1,13 @@
 import crypto from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Load .env (repo root or server/) when present. Variables already set in the environment take precedence.
+if (!process.env.VITEST) {
+  for (const f of [resolve(process.cwd(), '.env'), resolve(process.cwd(), '..', '.env')]) {
+    if (existsSync(f)) { process.loadEnvFile(f); break; }
+  }
+}
 
 const env = process.env;
 const isProd = env.NODE_ENV === 'production';
