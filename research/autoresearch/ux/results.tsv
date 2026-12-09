@@ -1,1 +1,5 @@
 commit	min_est_ces	mean_est_ces	worst	status	description
+a9c98e8	6.00	8.369	screen:/applications	harness-fix	baseline harness v1; tap-target check missed WCAG 2.5.8 spacing exception and counted sr-only skip link (measurement bug, corrected before loop)
+a9c98e8	8.00	9.952	screen:/capabilities	keep	harness v1.1 + user menu label-in-name (WCAG 2.5.3) fixed on every screen
+a9c98e8	10.00	10.000	task:signup	keep	capability map: 28px icon buttons, 24px app chips, edit/delete visible on touch, unique accessible names
+a9c98e8	8.50	9.979	screen:leeg:/time	baseline-v2	harness v2: empty-tenant pass, broken-text check, validation_recovery + mobile_nav tasks

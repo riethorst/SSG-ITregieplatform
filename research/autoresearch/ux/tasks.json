@@ -10,5 +10,7 @@
   "search_palette": 3,
   "mfa_enrol": 4,
   "login_mfa": 7,
-  "connect_ai": 3
+  "connect_ai": 3,
+  "validation_recovery": 3,
+  "mobile_nav": 2
 }

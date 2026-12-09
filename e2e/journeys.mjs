@@ -178,6 +178,29 @@ await journey('connect_ai', 'API-token voor Copilot/Claude maken', async () => {
   await expectVisible(page.getByText(/rp_pat_/));
 });
 
+await journey('validation_recovery', 'Formulier zonder naam opslaan en direct herstellen', async () => {
+  await page.goto(`${BASE}/t/${slug}/applications/new`);
+  await expectVisible(page.getByRole('heading', { level: 1 }));
+  await ui.click(page.getByRole('button', { name: 'Opslaan', exact: true }));
+  await expectVisible(page.getByRole('alert'));
+  // the error must be announced and focus must land on the field to fix; otherwise the user needs an extra click
+  const focused = await page.evaluate(() => document.activeElement?.id);
+  if (focused !== 'name') { current.n++; await page.getByLabel(/^Naam/).first().click(); }
+  await ui.fill(page.getByLabel(/^Naam/).first(), 'Herstelde applicatie');
+  await ui.click(page.getByRole('button', { name: 'Opslaan', exact: true }));
+  await expectVisible(page.getByRole('heading', { name: 'Herstelde applicatie' }));
+});
+
+await journey('mobile_nav', 'Op mobiel via het menu naar Applicaties', async () => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}/t/${slug}`);
+  await expectVisible(page.getByRole('heading', { level: 1 }));
+  await ui.click(page.getByRole('button', { name: /menu openen|open menu|navigatie/i }).first());
+  await ui.click(page.getByRole('link', { name: 'Applicaties', exact: true }).last());
+  await expectVisible(page.getByRole('heading', { name: 'Applicaties' }));
+  await page.setViewportSize({ width: 1360, height: 900 });
+});
+
 await browser.close();
 if (pageErrors.length) { console.log('\nPage errors:'); for (const e of [...new Set(pageErrors)]) console.log('  ' + e); }
 if (OUT) {

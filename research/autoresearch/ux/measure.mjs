@@ -31,19 +31,33 @@ const ROUTES = ['', '/tasks', '/applications', '/applications/new', '/import', '
   '/settings?tab=members', '/settings?tab=security', '/settings?tab=sso', '/settings?tab=integrations', '/settings?tab=ai', '/settings?tab=fields', '/settings?tab=ces'].map((r) => T + r).concat(['/account', '/platform']);
 const browser = await chromium.launch();
 const screens = new Map();
-for (const vp of [{ name: 'desktop', width: 1360, height: 900 }, { name: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true }]) {
+const stamp = Date.now().toString(36);
+const emptyUser = { email: `leeg-${stamp}@leeg-${stamp}.nl`, password: 'Lege-organisatie-123' };
+for (const vp of [{ name: 'desktop', width: 1360, height: 900 }, { name: 'mobile', width: 390, height: 844, isMobile: true, hasTouch: true },
+  { name: 'desktop-leeg', width: 1360, height: 900, empty: true }, { name: 'mobile-leeg', width: 390, height: 844, isMobile: true, hasTouch: true, empty: true }]) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch });
   const page = await ctx.newPage();
   let errors = 0;
   page.on('pageerror', () => errors++);
   page.on('console', (m) => { if (m.type() === 'error' && !/401/.test(m.text())) errors++; });
-  await page.goto(BASE + '/login');
-  await page.getByLabel(/e-mail/i).fill(process.env.E2E_EMAIL ?? 'admin@regie.local');
-  await page.getByRole('button', { name: /doorgaan/i }).click();
-  await page.getByLabel(/wachtwoord/i).first().fill(process.env.E2E_PASSWORD ?? 'Welkom-regie-2026');
-  await page.getByRole('button', { name: /inloggen/i }).click();
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
-  for (const r of ROUTES) {
+  let routes = ROUTES;
+  if (vp.empty) {
+    if (!emptyUser.slug) {
+      const r = await page.request.post(BASE + '/api/auth/signup', { data: { name: 'Lege Org', email: emptyUser.email, password: emptyUser.password, organization: `Leeg ${stamp}`, template: 'empty' } });
+      emptyUser.slug = (await r.json()).tenant.slug;
+    } else {
+      await page.request.post(BASE + '/api/auth/login', { data: { email: emptyUser.email, password: emptyUser.password } });
+    }
+    routes = ROUTES.filter((r) => r.startsWith(T)).map((r) => r.replace(T, `/t/${emptyUser.slug}`));
+  } else {
+    await page.goto(BASE + '/login');
+    await page.getByLabel(/e-mail/i).fill(process.env.E2E_EMAIL ?? 'admin@regie.local');
+    await page.getByRole('button', { name: /doorgaan/i }).click();
+    await page.getByLabel(/wachtwoord/i).first().fill(process.env.E2E_PASSWORD ?? 'Welkom-regie-2026');
+    await page.getByRole('button', { name: /inloggen/i }).click();
+    await page.waitForURL((u) => !u.pathname.startsWith('/login'));
+  }
+  for (const r of routes) {
     errors = 0;
     const t0 = Date.now();
     await page.goto(BASE + r); await page.waitForLoadState('networkidle');
@@ -61,15 +75,19 @@ for (const vp of [{ name: 'desktop', width: 1360, height: 900 }, { name: 'mobile
         return els.some((o) => o !== u && !o.e.contains(u.e) && !u.e.contains(o.e) && hits(cx, cy, 12)(o))
           || undersized.some((o) => o !== u && Math.hypot((o.b.left + o.b.width / 2) - cx, (o.b.top + o.b.height / 2) - cy) < 24);
       }).length;
-      return { overflow, small, h1: !!document.querySelector('h1') };
+      const main = document.querySelector('main') ?? document.body;
+      const text = main.innerText;
+      const broken = /\b(undefined|NaN|\[object Object\])\b|Invalid Date/.test(text);
+      const actionable = main.querySelectorAll('a[href],button:not([disabled]),input,select,textarea').length;
+      return { overflow, small, h1: !!document.querySelector('h1'), broken, actionable, textLen: text.trim().length };
     });
     await page.addScriptTag({ content: axeSrc });
     const axe = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').length);
-    const pen = (vp.name === 'mobile' && m.overflow ? 2 : 0) + Math.min(2, 0.5 * Math.floor(m.small / 5)) + 2 * axe + (m.h1 ? 0 : 1) + (ms > 2000 ? 1 : 0) + (errors ? 1 : 0);
-    const key = r.replace(T, '') || '/';
+    const pen = (m.broken ? 2 : 0) + (vp.empty && (!m.actionable || m.textLen < 40) ? 1.5 : 0) + (vp.name.startsWith('mobile') && m.overflow ? 2 : 0) + Math.min(2, 0.5 * Math.floor(m.small / 5)) + 2 * axe + (m.h1 ? 0 : 1) + (ms > 2000 ? 1 : 0) + (errors ? 1 : 0);
+    const key = (vp.empty ? 'leeg:' : '') + (r.replace(/^\/t\/[^/?]+/, '') || '/');
     const prev = screens.get(key) ?? { kind: 'screen', key, est: 10, detail: [] };
     prev.est = Math.min(prev.est, +(Math.max(1, 10 - pen)).toFixed(2));
-    if (pen) prev.detail.push(`${vp.name}: ${[m.overflow && vp.name === 'mobile' ? 'overflow' : '', m.small >= 5 ? `${m.small} kleine tapdoelen` : '', axe ? `${axe} axe` : '', !m.h1 ? 'geen h1' : '', ms > 2000 ? `${ms}ms` : '', errors ? 'fouten' : ''].filter(Boolean).join(', ')}`);
+    if (pen) prev.detail.push(`${vp.name}: ${[m.broken ? 'kapotte tekst (undefined/NaN)' : '', vp.empty && (!m.actionable || m.textLen < 40) ? 'lege staat zonder uitleg/actie' : '', m.overflow && vp.name.startsWith('mobile') ? 'overflow' : '', m.small >= 5 ? `${m.small} kleine tapdoelen` : '', axe ? `${axe} axe` : '', !m.h1 ? 'geen h1' : '', ms > 2000 ? `${ms}ms` : '', errors ? 'fouten' : ''].filter(Boolean).join(', ')}`);
     screens.set(key, prev);
   }
   await ctx.close();

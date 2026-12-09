@@ -1,12 +1,14 @@
 journey	interactions	ms	ok	title
-signup	6	1187	true	Nieuwe organisatie aanmelden (leeg begin)
-create_application	3	1091	true	Applicatie toevoegen vanuit het overzicht
-edit_application	3	197	true	Eigenaar en kritikaliteit aanvullen
-import	5	1218	true	Excel-lijst plakken en importeren
-start_campaign	3	1057	true	Verificatieronde starten
-claim_owner	1	1135	true	Eigenaarloze applicatie claimen vanuit Mijn taken (1 klik)
-complete_task	1	926	true	Eigen applicatie verifiëren vanuit Mijn taken (SC-002: ≤ 3 interacties)
-search_palette	3	1080	true	Applicatie vinden via Ctrl+K
-mfa_enrol	4	697	true	Tweestapsverificatie instellen
-login_mfa	7	1148	true	Uitloggen en inloggen met MFA
-connect_ai	3	1097	true	API-token voor Copilot/Claude maken
+signup	6	1238	true	Nieuwe organisatie aanmelden (leeg begin)
+create_application	3	1255	true	Applicatie toevoegen vanuit het overzicht
+edit_application	3	187	true	Eigenaar en kritikaliteit aanvullen
+import	5	1249	true	Excel-lijst plakken en importeren
+start_campaign	3	1089	true	Verificatieronde starten
+claim_owner	1	1233	true	Eigenaarloze applicatie claimen vanuit Mijn taken (1 klik)
+complete_task	1	957	true	Eigen applicatie verifiëren vanuit Mijn taken (SC-002: ≤ 3 interacties)
+search_palette	3	1106	true	Applicatie vinden via Ctrl+K
+mfa_enrol	4	1240	true	Tweestapsverificatie instellen
+login_mfa	7	1180	true	Uitloggen en inloggen met MFA
+connect_ai	3	1095	true	API-token voor Copilot/Claude maken
+validation_recovery	3	1050	true	Formulier zonder naam opslaan en direct herstellen
+mobile_nav	2	995	true	Op mobiel via het menu naar Applicaties

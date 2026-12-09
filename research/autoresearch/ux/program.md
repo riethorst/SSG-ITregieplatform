@@ -34,6 +34,11 @@ est_ces = 10
           − 1   bij console-/paginafouten
 ```
 
+Harness v2 (uitbreiding, vóór lus 2 vastgelegd):
+- dezelfde schermaudit ook voor een **lege, nieuwe organisatie**: lege staat zonder uitleg of actie kost −1,5;
+- zichtbare kapotte tekst (`undefined`, `NaN`, `Invalid Date`) kost −2;
+- extra kerntaken: herstellen na een validatiefout (`validation_recovery`) en navigeren op mobiel (`mobile_nav`).
+
 Doel: **elke kerntaak en elk scherm ≥ 9**. De score is een ondergrens-indicator en geen vervanging van echte CES.
 Het pilotdoel blijft een gemeten CES ≥ 9 (SC-003).
 

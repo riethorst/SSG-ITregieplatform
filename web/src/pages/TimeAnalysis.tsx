@@ -68,7 +68,10 @@ export default function TimeAnalysis() {
   return (
     <div>
       <PageHeader title={t('TIME-analyse')} description={t('Tolerate, Invest, Migrate, Eliminate: beoordeel elke applicatie op bedrijfswaarde en technische staat.')} />
-      {q.isLoading ? <SkeletonRows /> : !apps.length ? <Card><EmptyState icon={<Target className="h-6 w-6" />} title={t('Nog geen applicaties')} /></Card> : (
+      {q.isLoading ? <SkeletonRows /> : !apps.length ? <Card><EmptyState icon={<Target className="h-6 w-6" />} title={t('Nog geen applicaties om te beoordelen')}
+        action={ctx.canEdit && <><Link to={ctx.path('/import')} className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-medium text-white shadow-sm hover:bg-brand-700">{t('Excel/CSV importeren')}</Link>
+          <Link to={ctx.path('/applications/new')} className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">{t('Eén toevoegen')}</Link></>}>
+        {t('Met TIME bepaal je per applicatie of je investeert, tolereert, migreert of uitfaseert. Je scoort bedrijfswaarde en technische staat; het kwadrant volgt vanzelf.')}</EmptyState></Card> : (
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
           <Card title={t('{n} van {m} beoordeeld', { n: assessed.length, m: apps.length })}
             action={<button type="button" onClick={() => setTable(!table)} aria-pressed={table} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">{table ? <><ScatterChart className="h-3.5 w-3.5" />{t('Grafiek')}</> : <><Table2 className="h-3.5 w-3.5" />{t('Tabel')}</>}</button>}>
