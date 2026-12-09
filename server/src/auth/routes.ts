@@ -13,6 +13,9 @@ import { createTenant } from '../domain/tenants.js';
 const email = z.string().trim().toLowerCase().email('Ongeldig e-mailadres').max(254);
 const password = z.string().min(10, 'Wachtwoord moet minimaal 10 tekens zijn').max(200);
 const authLimit = { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } };
+/** Password guessing: 5 attempts per minute per account per IP (keyed on e-mail so a shared office NAT is not locked out). */
+const loginLimit = { config: { rateLimit: { max: 5, timeWindow: '1 minute', hook: 'preHandler' as const,
+  keyGenerator: (req: any) => `login:${req.ip}:${String(req.body?.email ?? '').trim().toLowerCase()}` } } };
 
 export async function meResponse(userId: string, session: { amr: string[]; sso_tenant_id: string | null; mfa_pending: boolean; id: string }) {
   const user = (await sys('SELECT id, email, name, mfa_enabled, is_platform_admin, locale, theme, password_hash IS NOT NULL AS has_password, array_length(recovery_codes, 1) AS recovery_left FROM users WHERE id = $1', [userId])).rows[0];
@@ -46,7 +49,7 @@ export async function registerAuth(app: FastifyInstance) {
     return { ok: true, tenant: { slug: tenant.slug, name: tenant.name } };
   });
 
-  app.post('/api/auth/login', authLimit, async (req, reply) => {
+  app.post('/api/auth/login', loginLimit, async (req, reply) => {
     const b = z.object({ email, password: z.string().min(1).max(200) }).parse(req.body);
     const p = await discoverByEmail(b.email);
     if (p?.enforce) return reply.code(409).send({ code: 'SSO_REQUIRED', message: `Log in via ${p.name}`, url: `/api/auth/sso/${p.id}/start` });

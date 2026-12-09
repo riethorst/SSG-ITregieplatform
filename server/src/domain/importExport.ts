@@ -151,7 +151,8 @@ export async function importApplications(db: Db, actor: Actor, raw: unknown, mem
     if (!data.name) errors.push('Naam ontbreekt');
     const n = data.name ? normaliseName(data.name) || data.name.toLowerCase() : '';
     const dup = n ? existingByNorm.get(n) : undefined;
-    if (n && seenInFile.has(n)) warnings.push('Komt meerdere keren voor in dit bestand');
+    const repeatInFile = !!n && seenInFile.has(n);
+    if (repeatInFile) warnings.push(input.duplicates === 'create' ? 'Komt meerdere keren voor in dit bestand' : 'Komt eerder in dit bestand voor; deze regel wordt overgeslagen');
     if (n) seenInFile.add(n);
     // owners by e-mail (members only)
     for (const k of ['business_owner', 'technical_owner'] as const) {
@@ -161,7 +162,7 @@ export async function importApplications(db: Db, actor: Actor, raw: unknown, mem
     }
     const check = createApplicationSchema.safeParse(data);
     if (!check.success) errors.push(...check.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`));
-    const action = errors.length ? 'error' : dup ? (input.duplicates === 'skip' ? 'skip' : input.duplicates === 'update' ? 'update' : 'create') : 'create';
+    const action = errors.length ? 'error' : repeatInFile && input.duplicates !== 'create' ? 'skip' : dup ? (input.duplicates === 'skip' ? 'skip' : input.duplicates === 'update' ? 'update' : 'create') : 'create';
     return { row: idx + 2, data, extra, errors, warnings, duplicateOf: dup ? { id: dup.id, name: dup.name } : null, action };
   });
 

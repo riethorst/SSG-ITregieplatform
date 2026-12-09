@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+**/dist
+.git
+e2e
+research
+docs
+*.log
+.env

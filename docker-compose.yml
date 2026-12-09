@@ -1,0 +1,27 @@
+# Local / single-host deployment. For production put a TLS-terminating proxy in front
+# and set PUBLIC_URL to the https address (needed for SSO callbacks and MCP OAuth).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: regie
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-regie}
+      POSTGRES_DB: regie
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/init-db.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U regie"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://regie:${POSTGRES_PASSWORD:-regie}@db:5432/regie
+      APP_DATABASE_URL: postgres://regie_app:regie_app@db:5432/regie
+volumes:
+  pgdata:

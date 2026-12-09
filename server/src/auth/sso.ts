@@ -7,7 +7,8 @@ import * as oidc from 'openid-client';
 import { SAML } from '@node-saml/node-saml';
 import { z } from 'zod';
 import { config } from '../config.js';
-import { sys } from '../db/pool.js';
+import { sys, withTenant } from '../db/pool.js';
+import { audit } from '../domain/audit.js';
 import { decrypt, encrypt, randomToken } from '../lib/crypto.js';
 import { createSession, type Role } from './session.js';
 import { AppError, badRequest } from '../lib/errors.js';
@@ -115,10 +116,15 @@ async function provision(p: SsoProviderRow, email: string, name: string) {
   return user.id as string;
 }
 
-function ssoError(reply: FastifyReply, e: any) {
+function ssoError(reply: FastifyReply, e: any, p?: SsoProviderRow | null) {
   const msg = e instanceof AppError ? e.message : 'Inloggen via SSO is mislukt. Probeer het opnieuw of neem contact op met je beheerder.';
   const ref = randomToken(6);
   reply.log.warn({ err: e?.message, ref }, 'sso failure');
+  if (p) {
+    // Security incident trail for the tenant admin (invalid signatures, foreign domains, unknown users)
+    withTenant(p.tenant_id, (db) => audit(db, null, { action: 'sso_failed', entityType: 'sso', entityId: p.id,
+      summary: `Mislukte SSO-login via "${p.name}" (ref ${ref}): ${String(e?.message ?? e).slice(0, 200)}` })).catch(() => {});
+  }
   return reply.redirect(`/login?error=${encodeURIComponent(msg)}&ref=${ref}`);
 }
 
@@ -161,11 +167,12 @@ export async function registerSso(app: FastifyInstance) {
   });
 
   app.get('/api/auth/sso/oidc/callback', async (req: FastifyRequest<{ Querystring: Record<string, string> }>, reply) => {
+    let p: SsoProviderRow | null = null;
     try {
       if (req.query.error) throw new AppError(400, 'SSO', req.query.error_description || req.query.error);
       const flow = await takeFlow(req.query.state ?? '');
       if (!flow) throw new AppError(400, 'SSO_STATE', 'De inlogsessie is verlopen. Probeer opnieuw.');
-      const p = await getProvider(flow.provider);
+      p = await getProvider(flow.provider);
       if (!p || !p.enabled) throw badRequest('SSO-koppeling niet (meer) actief');
       const c = await oidcClient(p);
       const current = new URL(redirectUri());
@@ -183,12 +190,13 @@ export async function registerSso(app: FastifyInstance) {
       await createSession(reply, req, userId, { mfaPending: false, amr: ['sso'], ssoTenantId: p.tenant_id });
       const slug = (await sys('SELECT slug FROM tenants WHERE id = $1', [p.tenant_id])).rows[0].slug;
       return reply.redirect(flow.next && flow.next !== '/' ? flow.next : `/t/${slug}`);
-    } catch (e) { return ssoError(reply, e); }
+    } catch (e) { return ssoError(reply, e, p); }
   });
 
   app.post('/api/auth/sso/saml/:id/acs', async (req: FastifyRequest<{ Params: { id: string }; Body: Record<string, string> }>, reply) => {
+    let p: SsoProviderRow | null = null;
     try {
-      const p = await getProvider(req.params.id);
+      p = await getProvider(req.params.id);
       if (!p || !p.enabled || p.type !== 'saml') throw badRequest('Onbekende SSO-koppeling');
       const flow = req.body?.RelayState ? await takeFlow(req.body.RelayState) : null; // IdP-initiated allowed without flow
       const { profile } = await samlClient(p).validatePostResponseAsync({ SAMLResponse: req.body.SAMLResponse });
@@ -203,7 +211,7 @@ export async function registerSso(app: FastifyInstance) {
       await createSession(reply, req, userId, { mfaPending: false, amr: ['sso'], ssoTenantId: p.tenant_id });
       const slug = (await sys('SELECT slug FROM tenants WHERE id = $1', [p.tenant_id])).rows[0].slug;
       return reply.redirect(flow?.next && flow.next !== '/' ? flow.next : `/t/${slug}`);
-    } catch (e) { return ssoError(reply, e); }
+    } catch (e) { return ssoError(reply, e, p); }
   });
 
   app.get('/api/auth/sso/saml/:id/metadata', async (req: FastifyRequest<{ Params: { id: string } }>, reply) => {
